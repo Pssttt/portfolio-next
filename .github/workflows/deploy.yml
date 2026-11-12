@@ -122,8 +122,8 @@ jobs:
             echo "No tag change (this commit is already deployed) -- nothing to do."
             exit 0
           fi
-          git config user.name  "unishare-ci[bot]"
-          git config user.email "unishare-ci[bot]@users.noreply.github.com"
+          git config user.name  "psst-homelab-gitops[bot]"
+          git config user.email "355888440+psst-homelab-gitops[bot]@users.noreply.github.com"
           git add "$F"
           git commit -m "deploy: portfolio @ ${SHA:0:7}"
           git -c push.default=current push origin HEAD:main || {
