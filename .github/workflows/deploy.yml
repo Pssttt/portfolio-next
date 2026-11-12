@@ -82,13 +82,13 @@ jobs:
         with:
           app-id: ${{ secrets.GITOPS_APP_ID }}
           private-key: ${{ secrets.GITOPS_APP_PRIVATE_KEY }}
-          owner: unishare-oss
-          repositories: k8s-practice
+          owner: Pssttt
+          repositories: homelab
 
       - name: Checkout GitOps repo
         uses: actions/checkout@v7
         with:
-          repository: unishare-oss/k8s-practice
+          repository: Pssttt/homelab
           ref: main
           token: ${{ steps.app-token.outputs.token }}
           path: gitops
