@@ -1,12 +1,12 @@
-import { getAllBlogPosts, getAdjacentPostsData } from "@/lib/blogs";
-import { TableOfContents } from "@/components/blog/TableOfContents";
-import { ShareLinks } from "@/components/blog/ShareLinks";
-import { Comments } from "@/components/blog/Comments";
-import { calculateReadingTime } from "@/lib/reading-time";
-import Link from "next/link";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import dynamic from "next/dynamic";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Comments } from "@/components/blog/Comments";
+import { ShareLinks } from "@/components/blog/ShareLinks";
+import { TableOfContents } from "@/components/blog/TableOfContents";
+import { getAdjacentPostsData, getAllBlogPosts } from "@/lib/blogs";
+import { calculateReadingTime } from "@/lib/reading-time";
 
 export async function generateStaticParams() {
   const posts = await getAllBlogPosts();

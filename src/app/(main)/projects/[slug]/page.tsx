@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { projects } from "@/data/projects";
-import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ScrollToTitle } from "@/components/projects/ScrollToTitle";
+import { projects } from "@/data/projects";
 
 export function generateStaticParams() {
   return projects
@@ -26,7 +26,10 @@ export async function generateMetadata({
     };
   }
 
-  const description = (project.fullDescription || project.description).slice(0, 160)
+  const description = (project.fullDescription || project.description).slice(
+    0,
+    160,
+  );
 
   return {
     title: project.title,
@@ -73,14 +76,17 @@ export default async function ProjectDetailPage({
     },
     ...(project.demoUrl && { url: project.demoUrl }),
     ...(project.repoUrl && { codeRepository: project.repoUrl }),
-    ...(project.timeline && { datePublished: project.timeline.split("–")[0].trim() }),
+    ...(project.timeline && {
+      datePublished: project.timeline.split("–")[0].trim(),
+    }),
     programmingLanguage: project.technologies,
-  }
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from static site data
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <ScrollToTitle />

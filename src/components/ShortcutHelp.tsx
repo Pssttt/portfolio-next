@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const SHORTCUTS = [
   { key: "j", description: "Scroll down" },

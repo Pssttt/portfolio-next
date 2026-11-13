@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { ThemeToggle } from "./theme/ThemeToggle";
+import { useEffect, useState } from "react";
 import { useResumeDownload } from "@/hooks/useResumeDownload";
+import { ThemeToggle } from "./theme/ThemeToggle";
 
 export function Header() {
   const fullName = "Pyae Sone Shin Thant";
@@ -46,11 +46,12 @@ export function Header() {
         {!isTypingComplete && <span className="animate-pulse">▋</span>}
       </h1>
       <p className="text-lg sm:text-2xl text-foreground font-light">
-        Computer Science Student | Aspiring DevOps Engineer
+        Computer Science Student | Platform / DevOps Engineer
       </p>
 
-            <div className="flex flex-wrap gap-3 pt-2">
+      <div className="flex flex-wrap gap-3 pt-2">
         <button
+          type="button"
           onClick={handleDownload}
           className="px-4 sm:px-6 py-2 sm:py-3 border-2 border-primary hover:bg-primary/20 transition-all text-foreground font-medium text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer"
           aria-label="Download resume PDF"

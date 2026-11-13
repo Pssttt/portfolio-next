@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
 import type { BlogPostMetadata } from "@/lib/blogs";
 
 export function BlogSearch({
@@ -58,6 +58,7 @@ export function BlogSearch({
           <div className="flex flex-wrap gap-2" aria-label="Filter by tag">
             {allTags.map((tag) => (
               <button
+                type="button"
                 key={tag}
                 onClick={() => setActiveTag(activeTag === tag ? null : tag)}
                 className={`px-3 py-1 text-xs font-mono rounded border transition-all ${

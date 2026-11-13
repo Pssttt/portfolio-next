@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const CLICKABLE_SELECTOR = "a, button, input, textarea, [role='button']";
 const TEXT_INPUT_SELECTOR =
@@ -14,6 +14,9 @@ export function CustomCursor() {
   const [isDesktop, setIsDesktop] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const pendingPosRef = useRef({ x: 0, y: 0 });
+  // Read inside window listeners, which are bound once and would otherwise see stale state.
+  const stateRef = useRef(state);
+  stateRef.current = state;
   const rafRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
@@ -51,7 +54,7 @@ export function CustomCursor() {
       const isTextInput = target.closest(TEXT_INPUT_SELECTOR);
       const isClickable = target.closest(CLICKABLE_SELECTOR);
 
-      if (state !== "click") {
+      if (stateRef.current !== "click") {
         if (isTextInput) {
           setState("text");
         } else if (isClickable) {

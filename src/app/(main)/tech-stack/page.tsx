@@ -1,5 +1,5 @@
-import { TechStack } from "@/components/tech-stack/TechStack";
 import type { Metadata } from "next";
+import { TechStack } from "@/components/tech-stack/TechStack";
 
 export const metadata: Metadata = {
   title: "Tech Stack - Pyae Sone Shin Thant",

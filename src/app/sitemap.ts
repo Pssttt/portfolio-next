@@ -1,9 +1,9 @@
-import { MetadataRoute } from "next";
-import { getAllBlogPosts } from "@/lib/blogs";
+import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
+import { getAllBlogPosts } from "@/lib/blogs";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://psstee.me";
+  const baseUrl = "https://terminal.psstee.me";
   const blogs = await getAllBlogPosts();
 
   const blogEntries: MetadataRoute.Sitemap = blogs.map((post) => ({

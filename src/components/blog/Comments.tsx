@@ -2,7 +2,7 @@
 
 import Giscus from "@giscus/react";
 import { useTheme } from "next-themes";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export function Comments() {
   const { theme } = useTheme();

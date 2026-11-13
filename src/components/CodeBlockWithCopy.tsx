@@ -26,6 +26,7 @@ export function CodeBlockWithCopy({
         {children}
       </pre>
       <button
+        type="button"
         onClick={handleCopy}
         className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded bg-muted hover:bg-secondary border border-border text-sm flex items-center gap-2 text-foreground"
         title={copied ? "Copied!" : "Copy code"}

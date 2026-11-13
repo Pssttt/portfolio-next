@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 export function ScrollToTitle() {
   useEffect(() => {
     setTimeout(() => {
-      const titleElement = document.getElementById('project-title');
+      const titleElement = document.getElementById("project-title");
       if (titleElement) {
-        titleElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        titleElement.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }, 0);
   });

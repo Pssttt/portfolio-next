@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
 declare global {
   interface Window {
@@ -14,11 +14,11 @@ export function ContactForm() {
     email: "",
     message: "",
   });
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
-    "idle"
-  );
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
   const [message, setMessage] = useState("");
-  const [turnstileReady, setTurnstileReady] = useState(false);
+  const [, setTurnstileReady] = useState(false);
   const [turnstileToken, setTurnstileToken] = useState("");
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export function ContactForm() {
   }, []);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -76,7 +76,7 @@ export function ContactForm() {
         setStatus("idle");
         setMessage("");
       }, 3000);
-    } catch (error) {
+    } catch {
       setStatus("error");
       setMessage("An error occurred. Please try again.");
     }
@@ -85,7 +85,10 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl">
       <div>
-        <label htmlFor="name" className="block text-sm font-medium mb-2 text-foreground">
+        <label
+          htmlFor="name"
+          className="block text-sm font-medium mb-2 text-foreground"
+        >
           Name
         </label>
         <input
@@ -101,7 +104,10 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium mb-2 text-foreground">
+        <label
+          htmlFor="email"
+          className="block text-sm font-medium mb-2 text-foreground"
+        >
           Email
         </label>
         <input
@@ -117,7 +123,10 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-sm font-medium mb-2 text-foreground">
+        <label
+          htmlFor="message"
+          className="block text-sm font-medium mb-2 text-foreground"
+        >
           Message
         </label>
         <textarea

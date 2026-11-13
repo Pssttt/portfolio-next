@@ -1,11 +1,11 @@
+import { AWSIcon } from "./AWSIcon";
 import {
-  TECH_STACK,
   EXPERTISE,
-  PREFERRED_STACK,
   EXPLORING_STACK,
+  PREFERRED_STACK,
+  TECH_STACK,
 } from "./constants";
 import { getTechIconUrl } from "./utils";
-import { AWSIcon } from "./AWSIcon";
 
 interface TechItemProps {
   name: string;
@@ -78,8 +78,7 @@ export function TechStack() {
           My Go-To Stack
         </h3>
         <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
-          For building scalable, production-ready applications, I rely on this
-          robust combination:
+          What I reach for first when building and running infrastructure:
         </p>
         <div className="flex flex-wrap gap-4">
           {PREFERRED_STACK.map((tech) => (

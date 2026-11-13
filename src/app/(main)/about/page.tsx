@@ -5,7 +5,7 @@ import { GitHubStarField } from "@/components/about/GitHubStarField";
 export const metadata: Metadata = {
   title: "About - Pyae Sone Shin Thant",
   description:
-    "CS student & DevOps Engineer Intern at social.plus. Passionate about backend development, cloud infrastructure, and CI/CD pipelines.",
+    "CS student and Platform / DevOps engineer. Six-month Platform / DevOps internship at social.plus (AWS, Terraform, Kubernetes, Grafana); runs a self-hosted k3s platform with 30+ apps.",
   authors: [{ name: "Pyae Sone Shin Thant" }],
   keywords: [
     "DevOps",

@@ -9,46 +9,45 @@ const sections: Section[] = [
     title: "Work Experience",
     color: "text-cat-green",
     items: [
-      "DevOps Engineer Intern @ social.plus — Working on infrastructure, CI/CD pipelines, and cloud operations (Mar 2026 – Present)",
+      "Platform / DevOps Intern @ social.plus (Mar – Sep 2026): built a Kinesis shard autoscaler (CloudWatch, EventBridge, Python Lambda, Terraform) that runs live on staging, Grafana dashboards and alerts for 8 streams, and brought hand-built infrastructure under Terraform with zero changes to live servers. Merged 20 PRs and wrote or co-wrote 10 technical specs.",
+      "Backend & Infrastructure Developer (Freelance) @ MyChatterBox (Dec 2025 – Mar 2026): owned the NestJS backend of a mentor booking platform (50 endpoints, Stripe, BullMQ jobs) and its Docker builds.",
     ],
   },
   {
     title: "Areas of Focus",
     color: "text-cat-red",
     items: [
-      "Container Orchestration & Docker",
-      "Cloud Infrastructure (AWS)",
-      "Backend API Development",
-      "Database Design & Management",
-      "Infrastructure as Code & Automation",
-      "CI/CD Pipeline Implementation",
+      "Kubernetes & GitOps (Argo CD, Helm)",
+      "Cloud Infrastructure & IaC (AWS, Terraform)",
+      "Observability & Alerting (Prometheus, Grafana, OpenTelemetry)",
+      "CI/CD with GitHub Actions",
+      "Backend APIs (NestJS, Go, FastAPI)",
+      "Linux & Networking",
     ],
   },
   {
     title: "Leadership Experience",
     color: "text-cat-mauve",
     items: [
-      "Dev Lead: Leading development practices and technical standards across 16 teams",
-      "Co-Infrastructure Lead: Managing infrastructure setup and deployment pipelines",
-      "Coordinating 50+ developers in a university integrated project",
+      "Dev Lead & Co-Infra Lead, Smart City Integrated Project (Aug – Dec 2025): led 50+ students across 16 teams and owned the backend architecture and API design",
+      "Top contributor to the shared Smart City backend: 227 commits among 40 contributors",
+      "Lead developer of Unishare, an open-source notes platform used by 40–50 students",
     ],
   },
   {
-    title: "Currently Learning",
+    title: "Currently Building",
     color: "text-cat-yellow",
     items: [
-      "Go (Golang) for systems programming",
-      "Kubernetes for container orchestration",
-      "Terraform for Infrastructure as Code",
-      "Ansible for configuration management & automation",
-      "AWS & Azure cloud platforms",
+      "My self-hosted Kubernetes platform: 30+ Argo CD applications on k3s",
+      "Unishare and uniAuth, single sign-on shared by 3 apps",
+      "CS Chat, a support chat for the KMUTT CS department that answers from approved documents",
     ],
   },
   {
     title: "Current Goals",
     color: "text-cat-green",
     items: [
-      "Building production-ready projects to improve practical skills",
+      "A full-time or internship role in platform, DevOps or SRE",
       "Contributing to open-source projects",
     ],
   },
@@ -72,8 +71,9 @@ const sections: Section[] = [
     title: "Volunteer Experience",
     color: "text-cat-yellow",
     items: [
-      "FOSSASIA - Contributing to open-source projects and community initiatives",
-      "KMUTT Buddies Program - Mentoring and supporting students",
+      "Thate Pan Hub: academic assistant volunteer, 10+ hours a week supporting children's science classes (Nov 2025 – Present)",
+      "FOSSASIA Summit 2026: 8 months of outreach, then on-site technical support at the event",
+      "KMUTT: mentored Burmese CS students and guided exchange students through the Buddies Program",
     ],
   },
 ];
@@ -102,7 +102,12 @@ export function About() {
       {/* Intro */}
       <div className="space-y-3 text-base leading-relaxed">
         <p className="text-foreground text-lg">
-          Computer Science Student & DevOps Engineer Intern at{" "}
+          Computer Science student at KMUTT focused on platform engineering,
+          DevOps and backend development.
+        </p>
+        <p className="text-secondary">
+          <span className="text-primary">&gt;</span> Spent six months as a
+          Platform / DevOps intern at{" "}
           <a
             href="https://social.plus"
             target="_blank"
@@ -111,24 +116,18 @@ export function About() {
           >
             social.plus
           </a>
-          , passionate about DevOps Engineering and Backend Development.
+          , working on AWS, Terraform, Kubernetes and Grafana. Before changing
+          anything, I check what is actually running.
         </p>
         <p className="text-secondary">
-          <span className="text-primary">&gt;</span> Currently working as a
-          DevOps Engineer Intern at social.plus while pursuing my CS degree.
-          Building hands-on experience in containerization, cloud
-          infrastructure, and CI/CD pipelines.</p>
-        <p className="text-secondary">
-          <span className="text-primary">&gt;</span> Serving as Dev Lead and
-          Co-Infrastructure Lead for a university integrated project with 50+
-          contributors across 16 teams, managing development workflows,
-          infrastructure setup, and cross-team collaboration.
+          <span className="text-primary">&gt;</span> Outside work I run my own
+          k3s cluster with 30+ apps deployed through Argo CD, a VPN that 10+
+          people use, and Unishare, a notes platform for 40–50 students.
         </p>
         <p className="text-secondary">
-          <span className="text-primary">&gt;</span> Hands-on experience with
-          modern development tools and cloud platforms through personal projects
-          and self-study. Eager to apply theoretical knowledge to real-world
-          challenges and contribute to collaborative development teams.
+          <span className="text-primary">&gt;</span> Before computer science I
+          completed 5 years of petroleum engineering in Myanmar, until the 2021
+          coup ended those studies.
         </p>
       </div>
 
