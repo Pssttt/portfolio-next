@@ -16,6 +16,128 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Self-hosted Kubernetes Platform",
+    description:
+      "Single-node k3s cluster on Oracle Cloud running 30+ apps through GitOps, with full observability",
+    fullDescription:
+      "My own platform for everything I build: a k3s cluster on Oracle Cloud (ARM) where every workload is an Argo CD application, reconciled from 3 Git repositories. It hosts this portfolio, Unishare, uniAuth, openGym and more, with SealedSecrets, cert-manager, and Prometheus, Grafana, Loki and Tempo for monitoring.",
+    challenge:
+      "Run many apps on one small ARM node with production habits: nothing applied by hand, secrets safe to commit, and alerts before users notice. Then I found every app could be reached past Cloudflare Access by sending requests straight to the server.",
+    solution:
+      "Argo CD app-of-apps with Helm charts and SealedSecrets, and CI that commits immutable image tags back to Git. For the bypass, I first tried an IP allowlist and proved it could not work, because kube-proxy rewrites client IPs. I moved all traffic to an in-cluster Cloudflare Tunnel and dropped direct traffic with iptables.",
+    technologies: [
+      "Kubernetes",
+      "k3s",
+      "Argo CD",
+      "Helm",
+      "Terraform",
+      "Cloudflare",
+      "Prometheus",
+      "Grafana",
+      "OpenTelemetry",
+    ],
+    metrics: [
+      "30+ Argo CD applications",
+      "3 GitOps repositories",
+      "Alerts routed to Discord",
+    ],
+    highlights: [
+      "Argo CD app-of-apps with Helm and SealedSecrets; nothing is applied by hand",
+      "Prometheus, Grafana, Loki and Tempo (OpenTelemetry tracing via Alloy)",
+      "Closed a Cloudflare Access bypass with an in-cluster tunnel and iptables drops",
+      "Cloudflare DNS, tunnel and Access settings managed in Terraform with CI",
+    ],
+    status: "Live",
+    timeline: "2026 – Present",
+    repoUrl: "https://github.com/Pssttt/homelab",
+    slug: "homelab",
+  },
+  {
+    title: "Self-hosted VPN and Admin Dashboard",
+    description:
+      "A VPN for friends and family on restrictive networks, with a patched Go server and a self-service dashboard",
+    fullDescription:
+      "An Outline (Shadowsocks) VPN plus a REALITY fallback for networks that block it, running on my Kubernetes cluster. A Next.js dashboard manages per-device keys, QR sharing and usage, and talks to the Kubernetes API directly.",
+    challenge:
+      "Users' DNS requests over UDP sometimes vanished, and some ISPs block the VPN outright.",
+    solution:
+      "Backported an upstream race fix to the Outline server (Go) and wrote a second patch for NAT sessions closed by a DNS reply, each with a regression test that fails before the fix, then cross-compiled for ARM64. Added a REALITY protocol fallback and per-device Pi-hole ad blocking that toggles live.",
+    technologies: [
+      "Go",
+      "Next.js",
+      "Kubernetes",
+      "Xray",
+      "Pi-hole",
+      "Prometheus",
+    ],
+    metrics: ["10+ users", "2 protocols", "30-day usage per device"],
+    highlights: [
+      "Patched the Outline server (Go) with regression tests and an ARM64 build",
+      "Per-device keys, QR sharing and usage meters from Prometheus",
+      "Kubernetes resource versions reject conflicting edits instead of losing keys",
+      "Per-device ad blocking via Pi-hole, toggled without restarting the server",
+    ],
+    status: "Live",
+    timeline: "2026 – Present",
+    slug: "vpn",
+  },
+  {
+    title: "uniAuth - Single Sign-On for UniCorp Apps",
+    description:
+      "OAuth 2.1 / OpenID Connect provider that signs users in once across 3 apps",
+    fullDescription:
+      "One account for every UniCorp app (Unishare, Unigym, Uniloom). Each app is an OpenID Connect client with its own session and checks uniAuth silently when it finds a signed-out visitor, so signing in once signs you in everywhere.",
+    challenge:
+      "Three separate apps each had their own sign-in, and universities needed to be first-class so users belong to the right school.",
+    solution:
+      "Built an OAuth 2.1 / OIDC provider with Bun, Hono, Better Auth and Drizzle, modeled universities as organizations, and documented how to integrate a new app.",
+    technologies: [
+      "Bun",
+      "Hono",
+      "Better Auth",
+      "Drizzle",
+      "PostgreSQL",
+      "OIDC",
+    ],
+    metrics: ["3 apps on one sign-in", "100+ commits"],
+    highlights: [
+      "OAuth 2.1 / OpenID Connect provider",
+      "Silent sign-in across apps",
+      "Universities modeled as organizations",
+    ],
+    status: "Live",
+    timeline: "2026 – Present",
+    slug: "uniauth",
+  },
+  {
+    title: "Reconcile - Platform Engineering Labs",
+    description:
+      "Hands-on Kubernetes labs that break a cluster on purpose and check your fix",
+    fullDescription:
+      "A personal training app for a 24-week platform engineering curriculum, plus live lab environments in GitHub Codespaces. Each Kubernetes lab builds a throwaway kind cluster, injects a failure, and checks the fix automatically.",
+    challenge:
+      "Reading about Kubernetes failures is not the same as fixing them, and a fixed question bank gets memorized.",
+    solution:
+      "Labs that create real broken state (for example, a PostgreSQL durability check that deletes a pod) and report results back to the app. The curriculum lives as typed code with integrity tests on every build, and optional AI grading scores answers against hand-written rubrics.",
+    technologies: [
+      "Next.js",
+      "SQLite",
+      "kind",
+      "Go",
+      "GitHub Codespaces",
+      "Gemini",
+    ],
+    metrics: ["24-week curriculum", "Failure injection + auto-checks"],
+    highlights: [
+      "Throwaway kind clusters per lab",
+      "Failure injection and automatic checks",
+      "Content as typed code, validated on every build",
+    ],
+    status: "In Progress",
+    timeline: "2026 – Present",
+    slug: "reconcile",
+  },
+  {
     title: "Unishare - Student Resource Sharing Platform",
     description:
       "Full-stack platform for university students to share lecture notes, past papers, and study guides",
@@ -32,27 +154,30 @@ export const projects: Project[] = [
       "PostgreSQL",
       "Redis",
       "Socket.IO",
+      "pgvector",
       "Docker",
+      "Argo CD",
       "Turborepo",
       "TypeScript",
       "TanStack Query",
     ],
     metrics: [
-      "Full monorepo with shared packages",
-      "OpenAPI-first with auto-generated type-safe client",
-      "Real-time chat and collaborative canvas",
-      "AI-powered document summarization",
-      "Automated CI/CD with GitHub Actions",
+      "Used by 40–50 students",
+      "160+ API endpoints over 42 Prisma models",
+      "100+ test files",
+      "Lead developer: 1,200+ commits",
     ],
     highlights: [
       "NestJS REST API with Prisma ORM and PostgreSQL full-text search",
       "Real-time features: chat (Socket.IO) and collaborative canvas (Excalidraw)",
       "OpenAPI spec with Orval code generation for type-safe frontend API calls",
       "AI document summarization and Open Graph / SEO optimization",
-      "Dockerized deployment with GitHub Actions CI/CD pipeline",
+      "Question answering over uploaded notes with pgvector embeddings and cited sources",
+      "Releases via semantic-release, CodeQL scanning and path-filtered Docker builds to GHCR",
+      "GitOps deploys: CI commits image tags, Argo CD syncs in waves, a failed migration blocks the rollout",
     ],
     status: "In Progress",
-    timeline: "Jan 2026 – Present",
+    timeline: "Feb 2026 – Present",
     repoUrl: "https://github.com/unishare-oss/unishare",
     demoUrl: "https://share.psstee.me",
     slug: "unishare",
@@ -80,8 +205,8 @@ export const projects: Project[] = [
     ],
     metrics: [
       "50+ developers across 16 teams",
-      "Established CI/CD pipeline",
-      "Reduced merge conflicts by 60%",
+      "Top backend contributor: 227 commits among 40 contributors",
+      "Typed, self-documenting API contract for every team",
     ],
     highlights: [
       "OpenAPI specification with Hono and Zod validation",
@@ -108,23 +233,48 @@ export const projects: Project[] = [
       "NestJS",
       "Prisma",
       "Docker",
+      "Stripe",
+      "BullMQ",
       "AWS S3",
       "CloudFront",
       "PostgreSQL",
     ],
     metrics: [
+      "50 REST endpoints over 12 data models",
       "Prevented double-bookings via transactions",
-      "Scalable media uploads with S3/CloudFront",
-      "Containerized deployment",
+      "Automated Docker builds to GHCR",
     ],
     highlights: [
-      "Transactional workflows for scheduling integrity",
+      "Stripe payments and webhooks",
+      "Unpaid-booking expiry and payment reminders with BullMQ and Redis jobs",
+      "Timezone-aware scheduling with availability overrides",
       "AWS S3 presigned URLs for direct client uploads",
-      "Role-based access control and session management",
+      "Tightened endpoint authorization and closed a mentor IDOR",
     ],
-    status: "In Progress",
-    timeline: "Nov 2025 – Present",
+    status: "Completed",
+    timeline: "Dec 2025 – Mar 2026",
     slug: "mentor-booking",
+  },
+  {
+    title: "Doohickey - Guess the Object",
+    description:
+      "A riddle guessing game served by a Go server as a single binary",
+    fullDescription:
+      "Guess an everyday object from a riddle in six tries. Every guess is graded against the hidden object on weight, length, parts, year invented, price and categories.",
+    challenge:
+      "Keep the game impossible to cheat from the browser's network tab while staying small enough to run without a database.",
+    solution:
+      "The Go server owns all game state, so the answer never reaches the browser, and the React UI is embedded into one binary. Weight, length and price are graded on a log scale, because the catalogue runs from a postage stamp to a piano.",
+    technologies: ["Go", "React", "Vite", "TypeScript"],
+    metrics: ["176 objects", "One binary"],
+    highlights: [
+      "Server-authoritative game state",
+      "Log-scale grading for size and price",
+      "React UI embedded into the Go binary",
+    ],
+    status: "Live",
+    timeline: "2026",
+    slug: "doohickey",
   },
   {
     title: "Automated Court Booking System",

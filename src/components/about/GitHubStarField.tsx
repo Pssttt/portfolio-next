@@ -3,8 +3,18 @@
 import { useEffect, useState } from "react";
 
 const MONTHS = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
 ];
 
 const DAY_LABELS = ["", "Mon", "", "Wed", "", "Fri", ""];
@@ -55,7 +65,7 @@ function buildMonthLabels(weeks: Week[]) {
   weeks.forEach((week, weekIndex) => {
     const firstDay = week.contributionDays[0];
     if (!firstDay) return;
-    const date = new Date(firstDay.date + "T00:00:00");
+    const date = new Date(`${firstDay.date}T00:00:00`);
     if (date.getDate() <= 7) {
       const label = MONTHS[date.getMonth()];
       const last = labels[labels.length - 1];
@@ -140,7 +150,7 @@ export function GitHubStarField() {
                   const color = starColor(day.date);
                   const glow =
                     level >= 2 ? `0 0 ${level * 3}px ${color}` : "none";
-                  const label = `${day.contributionCount} contribution${day.contributionCount !== 1 ? "s" : ""} on ${new Date(day.date + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
+                  const label = `${day.contributionCount} contribution${day.contributionCount !== 1 ? "s" : ""} on ${new Date(`${day.date}T00:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
 
                   return (
                     <div

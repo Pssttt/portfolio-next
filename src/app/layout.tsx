@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Providers } from "@/components/Providers";
 import { CustomCursor } from "@/components/CustomCursor";
+import { Providers } from "@/components/Providers";
 import { StatusLine } from "@/components/StatusLine";
 import "./globals.css";
 
@@ -22,14 +22,18 @@ const hack = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://psstee.me"),
-  title: "Pyae Sone Shin Thant - DevOps Engineer Intern & Backend Developer",
+  metadataBase: new URL("https://terminal.psstee.me"),
+  title: "Pyae Sone Shin Thant - Platform / DevOps Engineer",
   description:
-    "CS student & DevOps Engineer Intern at social.plus. Passionate about backend development, cloud infrastructure, and CI/CD. Experience with React, Node.js, NestJS, PostgreSQL, Docker, and AWS.",
+    "CS student and Platform / DevOps engineer. Six-month Platform / DevOps internship at social.plus (AWS, Terraform, Kubernetes, Grafana); runs a self-hosted k3s platform with 30+ apps.",
   authors: [{ name: "Pyae Sone Shin Thant" }],
   keywords: [
-    "Backend Developer",
+    "Platform Engineer",
     "DevOps",
+    "SRE",
+    "Kubernetes",
+    "Terraform",
+    "Backend Developer",
     "Computer Science",
     "React",
     "Node.js",
@@ -38,17 +42,17 @@ export const metadata: Metadata = {
     "social.plus",
   ],
   openGraph: {
-    title: "Pyae Sone Shin Thant - DevOps Engineer Intern & Backend Developer",
+    title: "Pyae Sone Shin Thant - Platform / DevOps Engineer",
     description:
-      "CS student & DevOps Engineer Intern at social.plus. Passionate about backend development, cloud infrastructure, and CI/CD.",
+      "CS student and Platform / DevOps engineer: AWS, Terraform, Kubernetes, GitOps and observability.",
     type: "website",
-    url: "https://psstee.me",
+    url: "https://terminal.psstee.me",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pyae Sone Shin Thant - DevOps Engineer Intern & Backend Developer",
+    title: "Pyae Sone Shin Thant - Platform / DevOps Engineer",
     description:
-      "CS student & DevOps Engineer Intern at social.plus. Passionate about backend development, cloud infrastructure, and CI/CD.",
+      "CS student and Platform / DevOps engineer: AWS, Terraform, Kubernetes, GitOps and observability.",
     creator: "@pssteee",
   },
   icons: {
@@ -72,22 +76,21 @@ export default function RootLayout({
     "@type": "Person",
     name: "Pyae Sone Shin Thant",
     url: "https://psstee.me",
-    sameAs: [
-      "https://github.com/Pssttt",
-      "https://twitter.com/pssteee",
-    ],
-    jobTitle: "DevOps Engineer Intern & Backend Developer",
+    sameAs: ["https://github.com/Pssttt", "https://twitter.com/pssteee"],
+    jobTitle: "Platform / DevOps Engineer",
     description:
-      "CS student passionate about DevOps and Backend Development. Experience with React, Node.js, Hono, PostgreSQL, and cloud infrastructure.",
+      "CS student and Platform / DevOps engineer: AWS, Terraform, Kubernetes, GitOps and observability.",
     knowsAbout: [
-      "Backend Development",
+      "Platform Engineering",
       "DevOps",
-      "React",
-      "Node.js",
-      "PostgreSQL",
-      "Docker",
+      "Kubernetes",
+      "Terraform",
+      "AWS",
+      "Argo CD",
+      "Prometheus",
+      "Backend Development",
     ],
-  }
+  };
 
   return (
     <html lang="en" className={hack.variable} suppressHydrationWarning>
@@ -95,6 +98,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#1e1e2e" />
         <script
           type="application/ld+json"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD built from static site data
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>

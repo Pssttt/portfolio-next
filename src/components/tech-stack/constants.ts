@@ -1,55 +1,72 @@
 export const TECH_STACK = [
   {
-    category: "Frontend",
-    color: "text-cat-red",
-    items: ["React", "Next.js", "TypeScript", "TailwindCSS", "shadcn/ui"],
-  },
-  {
-    category: "Backend",
-    color: "text-cat-peach",
-    items: ["Node.js", "NestJS", "Hono", "Express", "REST API", "Swagger"],
-  },
-  {
-    category: "Databases",
-    color: "text-cat-yellow",
-    items: ["PostgreSQL", "MySQL", "Prisma", "SQLite"],
-  },
-  {
     category: "Cloud & IaC",
     color: "text-cat-green",
-    items: ["AWS", "Docker", "Terraform"],
+    items: ["AWS", "Terraform", "Cloudflare"],
   },
   {
-    category: "Orchestration",
+    category: "Kubernetes & GitOps",
     color: "text-cat-teal",
-    items: ["Kubernetes", "Docker Compose", "Ansible"],
+    items: [
+      "Kubernetes",
+      "Helm",
+      "Argo CD",
+      "Docker",
+      "Docker Compose",
+      "Ansible",
+    ],
+  },
+  {
+    category: "Observability",
+    color: "text-cat-mauve",
+    items: ["Prometheus", "Grafana", "Loki", "OpenTelemetry"],
   },
   {
     category: "CI/CD",
     color: "text-cat-sky",
-    items: ["GitHub Actions", "Jenkins", "Nginx"],
+    items: ["GitHub Actions", "Jenkins", "Nginx", "Traefik"],
+  },
+  {
+    category: "Backend",
+    color: "text-cat-peach",
+    items: ["Node.js", "NestJS", "Hono", "FastAPI", "Express", "REST API"],
+  },
+  {
+    category: "Databases",
+    color: "text-cat-yellow",
+    items: ["PostgreSQL", "Redis", "MongoDB", "Prisma", "MySQL", "SQLite"],
   },
   {
     category: "Languages",
     color: "text-cat-lavender",
-    items: ["JavaScript", "TypeScript", "Python", "Go", "Java"],
+    items: ["Python", "Go", "Bash", "TypeScript", "SQL", "Java"],
+  },
+  {
+    category: "Frontend",
+    color: "text-cat-red",
+    items: ["React", "Next.js", "TailwindCSS", "shadcn/ui"],
   },
   {
     category: "Tools",
     color: "text-cat-flamingo",
-    items: ["Git", "Neovim", "Wezterm", "Postman"],
+    items: ["Linux", "Git", "Neovim", "Wezterm", "Postman"],
   },
 ];
 
 export const EXPERTISE = [
-  "Full-Stack Development",
-  "CI/CD Pipelines",
+  "Kubernetes & GitOps",
   "Infrastructure as Code",
-  "System Architecture",
-  "Performance Optimization",
-  "Monitoring & Observability",
+  "Monitoring & Alerting",
+  "CI/CD Pipelines",
+  "Backend APIs",
+  "Linux & Networking",
 ];
 
-export const PREFERRED_STACK = ["NestJS", "PostgreSQL", "Prisma", "Docker"];
+export const PREFERRED_STACK = [
+  "Terraform",
+  "Kubernetes",
+  "Argo CD",
+  "PostgreSQL",
+];
 
-export const EXPLORING_STACK = ["Kubernetes", "Terraform", "Ansible", "Go"];
+export const EXPLORING_STACK = ["Go", "OpenTelemetry", "Ansible"];

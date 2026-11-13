@@ -1,7 +1,7 @@
 "use client";
 
-import { Project } from "@/data/projects";
 import Link from "next/link";
+import type { Project } from "@/data/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
   const cardContent = (

@@ -8,12 +8,12 @@ export function Footer() {
     { label: "name", value: "Pyae Sone Shin Thant", color: "text-cat-blue" },
     {
       label: "role",
-      value: "CS Student",
+      value: "CS Student @ KMUTT",
       color: "text-cat-blue",
     },
     {
       label: "focus",
-      value: "DevOps & Backend Development",
+      value: "Platform / DevOps, SRE & Backend",
       color: "text-cat-blue",
     },
     {
@@ -71,7 +71,9 @@ export function Footer() {
         <div className="flex-1 space-y-1 font-mono text-sm">
           {systemInfo.map((info, i) => (
             <div key={i} className="flex gap-1">
-              <span className="text-cat-red w-20 sm:w-24 flex-shrink-0">{info.label}</span>
+              <span className="text-cat-red w-20 sm:w-24 flex-shrink-0">
+                {info.label}
+              </span>
               <span className="text-muted-foreground flex-shrink-0">~</span>
               {info.link ? (
                 <a
@@ -88,13 +90,16 @@ export function Footer() {
                 </a>
               ) : info.isResume ? (
                 <button
+                  type="button"
                   onClick={handleDownload}
                   className={`${info.color} hover:underline transition-colors break-words cursor-pointer bg-none border-none p-0 font-inherit`}
                 >
                   {info.value}
                 </button>
               ) : (
-                <span className={`${info.color} break-words`}>{info.value}</span>
+                <span className={`${info.color} break-words`}>
+                  {info.value}
+                </span>
               )}
             </div>
           ))}
@@ -123,8 +128,8 @@ export function Footer() {
       <div className="pt-4 text-muted-foreground text-sm">
         <p>
           <span className="text-foreground">&gt; </span>
-          Looking for opportunities to contribute to open-source projects and
-          grow as a developer.
+          Looking for platform, DevOps or SRE roles. Happy to talk about
+          Kubernetes, Terraform or anything I've broken in my homelab.
         </p>
       </div>
     </div>

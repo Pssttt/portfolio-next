@@ -1,6 +1,6 @@
-import { Footer } from "@/components/contact/Footer";
-import { ContactForm } from "@/components/ContactForm";
 import type { Metadata } from "next";
+import { ContactForm } from "@/components/ContactForm";
+import { Footer } from "@/components/contact/Footer";
 
 export const metadata: Metadata = {
   title: "Contact - Pyae Sone Shin Thant",

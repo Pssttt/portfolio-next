@@ -41,6 +41,21 @@ export function getTechIconUrl(techName: string): string {
     Go: "go",
     Java: "openjdk",
 
+    // Added for platform stack
+    Cloudflare: "cloudflare",
+    Helm: "helm",
+    "Argo CD": "argo",
+    Prometheus: "prometheus",
+    Grafana: "grafana",
+    Loki: "grafana",
+    OpenTelemetry: "opentelemetry",
+    Traefik: "traefikproxy",
+    FastAPI: "fastapi",
+    Redis: "redis",
+    MongoDB: "mongodb",
+    Bash: "gnubash",
+    Linux: "linux",
+
     // Tools
     Git: "git",
     Neovim: "neovim",

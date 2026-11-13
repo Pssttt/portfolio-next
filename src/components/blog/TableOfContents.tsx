@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 interface TableOfContentsItem {
   id: string;
@@ -19,7 +19,7 @@ export function TableOfContents() {
     ).map((heading) => ({
       id: heading.id,
       title: heading.textContent || "",
-      level: parseInt(heading.tagName[1]),
+      level: parseInt(heading.tagName[1], 10),
     }));
 
     setItems(headings);

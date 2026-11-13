@@ -1,6 +1,6 @@
+import { promises as fs } from "node:fs";
+import path from "node:path";
 import { headers } from "next/headers";
-import { promises as fs } from "fs";
-import path from "path";
 
 interface Download {
   timestamp: string;
@@ -42,7 +42,7 @@ function getClientIp(headersList: Awaited<ReturnType<typeof headers>>): string {
   return "unknown";
 }
 
-export async function GET(request: Request) {
+export async function GET(_request: Request) {
   try {
     const headersList = await headers();
     const userAgent = headersList.get("user-agent") || "unknown";
@@ -83,7 +83,7 @@ export async function GET(request: Request) {
   }
 }
 
-export async function POST(request: Request) {
+export async function POST(_request: Request) {
   try {
     const headersList = await headers();
 
